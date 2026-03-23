@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovarky Admin Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Admin Styling -->
+    <link rel="stylesheet" href="/admin/admin-style.css">
+</head>
+<body>
+    <!-- Admin Login Overlay -->
+    <div id="adminLoginOverlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--dark-blue); z-index: 9999; display: flex; align-items: center; justify-content: center;">
+        <div style="background: var(--white); padding: 3rem 2rem; border-radius: 8px; width: 90%; max-width: 400px; text-align: center; box-shadow: var(--shadow-lg);">
+            <h2 style="color: var(--dark-blue); margin-bottom: 2rem; font-family: 'Montserrat', sans-serif;">
+                <i class="fa-solid fa-bolt" style="color: var(--electric-green);"></i> Ovarky Admin
+            </h2>
+            <div class="form-group" style="text-align: left;">
+                <label style="font-size: 0.9rem; font-weight: 600;">Username</label>
+                <input type="text" id="adminUsername" placeholder="Enter username" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: 4px;">
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label style="font-size: 0.9rem; font-weight: 600;">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password" style="width: 100%; padding: 0.8rem; margin-top: 0.5rem; margin-bottom: 1.5rem; border: 1px solid var(--border-color); border-radius: 4px;">
+            </div>
+            <button id="adminLoginBtn" class="btn btn-primary" style="width: 100%;">Access Dashboard</button>
+            <p id="adminLoginError" style="color: #ef4444; margin-top: 1rem; font-size: 0.9rem; display: none; font-weight: 600;">Invalid username or password</p>
+        </div>
+    </div>
+
+    <div class="admin-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-bolt" style="color: var(--electric-green);"></i> Ovarky Admin</h2>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#dashboard" class="menu-item active"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+                <a href="#orders" class="menu-item"><i class="fa-solid fa-box"></i> Orders</a>
+                <a href="#products" class="menu-item"><i class="fa-solid fa-car-battery"></i> Products</a>
+                <a href="#pages" class="menu-item"><i class="fa-solid fa-file-alt"></i> Pages</a>
+                <a href="#customers" class="menu-item"><i class="fa-solid fa-users"></i> Customers</a>
+                <a href="#settings" class="menu-item"><i class="fa-solid fa-gear"></i> Settings</a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="/" class="menu-item text-muted"><i class="fa-solid fa-arrow-right-from-bracket"></i> Return to Store</a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search orders, products...">
+                </div>
+                <div class="topbar-right">
+                    <button class="notif-btn"><i class="fa-regular fa-bell"></i><span class="badge">3</span></button>
+                    <div class="admin-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=0A192F&color=fff" alt="Admin">
+                        <span>Admin User</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="dashboardSection" class="dashboard-content">
+                <h1 class="page-title">Sales Overview</h1>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon bg-blue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-sales">Loading...</h3>
+                            <p>Total Revenue</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-green"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-orders">Loading...</h3>
+                            <p>Active Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-purple"><i class="fa-solid fa-users"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-customers">Loading...</h3>
+                            <p>Total Customers</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bg-red"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div class="stat-info">
+                            <h3 id="stat-alerts">Loading...</h3>
+                            <p>Low Stock Alerts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Products Loading Table -->
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h2>Inventory Overview</h2>
+                        <button class="btn btn-primary" id="addProductBtnDashboard"><i class="fa-solid fa-plus"></i> Add Product</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body">
+                                <tr><td colspan="6" style="text-align: center;">Loading inventory data...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="ordersSection" class="dashboard-content" style="display:none;">
+                <h1 class="page-title">Orders Management</h1>
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h2>Recent Orders</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <tr><td colspan="6" style="text-align: center;">No orders yet. Start shopping!</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="productsSection" class="dashboard-content" style="display:none;">
+                <h1 class="page-title">Product Manage</h1>
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h2>All Products</h2>
+                        <button class="btn btn-primary" id="addProductBtnProducts"><i class="fa-solid fa-plus"></i> New Product</button>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body-products">
+                                <tr><td colspan="6" style="text-align: center;">Loading products...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="customersSection" class="dashboard-content" style="display:none;">
+                <h1 class="page-title">Customers</h1>
+                <div class="recent-section">
+                    <p>Customer database module coming soon.</p>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settingsSection" class="dashboard-content" style="display:none;">
+                <h1 class="page-title">Settings</h1>
+                <div class="recent-section">
+                    <p>Admin configuration options.</p>
+                </div>
+            </div>
+
+            <!-- Pages Editor Section -->
+            <div id="pagesSection" class="dashboard-content" style="display:none;">
+                <h1 class="page-title">Manage Pages</h1>
+                
+                <div class="recent-section">
+                    <div class="section-header">
+                        <h2>Select Page to Edit</h2>
+                        <select id="pageSelect" style="padding: 0.5rem; border-radius: 4px; border: 1px solid var(--border-color);">
+                            <option value="about">About Us</option>
+                            <option value="blog">Blog</option>
+                            <option value="faq">FAQ</option>
+                            <option value="contact">Contact</option>
+                        </select>
+                    </div>
+                    
+                    <form id="editPageForm" style="margin-top: 1.5rem;">
+                        <div class="form-group" style="margin-bottom:1rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Page Title</label>
+                            <input type="text" id="editPageTitle" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px;" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:1.5rem;">
+                            <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Page Content (HTML support)</label>
+                            <textarea id="editPageContent" style="width:100%; height:250px; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px; font-family:monospace;" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="savePageBtn">Save Page Content</button>
+                    </form>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(10,25,47,0.7); z-index:2000; align-items:center; justify-content:center;">
+        <div class="modal-content" style="background:var(--white); padding:2rem; border-radius:8px; width:90%; max-width:400px; position:relative; box-shadow:var(--shadow-lg);">
+            <span id="closeEditModal" style="position:absolute; right:15px; top:15px; cursor:pointer; font-size:1.5rem;">&times;</span>
+            <h2 id="editProductModalTitle" style="margin-bottom: 1.5rem; color: var(--dark-blue);">Edit Product</h2>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Product Name</label>
+                    <input type="text" id="editProductName" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px;" required>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Category</label>
+                    <input type="text" id="editProductCategory" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px;" required>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Image Name</label>
+                    <input type="text" id="editProductImageName" list="productImageOptions" placeholder="lithium-battery-1.svg" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px;">
+                    <datalist id="productImageOptions">
+                        <option value="lithium-battery-1.svg"></option>
+                        <option value="lithium-battery-2.svg"></option>
+                        <option value="lithium-battery-3.svg"></option>
+                        <option value="lithium-battery-4.svg"></option>
+                        <option value="lithium-battery-5.svg"></option>
+                        <option value="lithium-battery-6.svg"></option>
+                        <option value="lithium-battery-7.svg"></option>
+                        <option value="lithium-battery-8.svg"></option>
+                        <option value="lithium-battery-9.svg"></option>
+                        <option value="lithium-battery-10.svg"></option>
+                    </datalist>
+                </div>
+                <div class="form-group" style="margin-bottom:1rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Price (₹)</label>
+                    <input type="number" id="editProductPrice" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px;" required>
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Stock Quantity</label>
+                    <input type="number" id="editProductStock" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px;" required>
+                </div>
+                <div class="form-group" style="margin-bottom:1.5rem;">
+                    <label style="display:block; margin-bottom:0.5rem; font-weight:600;">Short Description</label>
+                    <textarea id="editProductDescription" rows="3" placeholder="Write short product description" style="width:100%; padding:0.6rem; border:1px solid var(--border-color); border-radius:4px;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" id="editProductSubmitBtn" style="width:100%;">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailsModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(10,25,47,0.7); z-index:2000; align-items:center; justify-content:center;">
+        <div class="modal-content" style="background:var(--white); padding:2rem; border-radius:8px; width:92%; max-width:560px; position:relative; box-shadow:var(--shadow-lg);">
+            <span id="closeOrderDetailsModal" style="position:absolute; right:15px; top:15px; cursor:pointer; font-size:1.5rem;">&times;</span>
+            <h2 style="margin-bottom: 1rem; color: var(--dark-blue);">Order Details</h2>
+            <div id="orderDetailsContent" style="line-height:1.7; color:var(--text-main);"></div>
+        </div>
+    </div>
+
+    <!-- Admin Toast -->
+    <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
+
+    <!-- Admin Logic -->
+    <script src="/admin/admin-script.js"></script>
+</body>
+</html>

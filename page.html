@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovarky Energy Solutions</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .page-container {
+            flex: 1;
+            width: 90%;
+            max-width: 900px;
+            margin: 120px auto 60px auto;
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        .page-title {
+            color: var(--dark-blue);
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 4px solid var(--electric-green);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        .page-content {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+        }
+        .page-content h2, .page-content h3 {
+            color: var(--dark-blue);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .page-content p {
+            margin-bottom: 1.5rem;
+        }
+        .footer {
+            margin-top: auto;
+        }
+
+        /* Mobile Adjustments for Page */
+        @media (max-width: 768px) {
+            .page-container {
+                margin-top: 100px;
+                padding: 1.5rem;
+                width: 95%;
+            }
+            .page-title {
+                font-size: 2rem;
+            }
+            .page-content {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="/" style="text-decoration: none; color: inherit;">
+                    <i class="fa-solid fa-bolt" style="color: var(--electric-green);"></i>
+                    <span style="font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--white);">Ovarky</span>
+                </a>
+            </div>
+            <nav class="nav-links" id="pageNavLinks">
+                <a href="/">Home</a>
+                <a href="/#products">Products</a>
+                <a href="page.html?id=about">About Us</a>
+                <a href="page.html?id=blog">Blog</a>
+                <a href="page.html?id=contact">Contact</a>
+            </nav>
+            <div class="nav-icons">
+                <a href="/" title="Back to Store"><i class="fa-solid fa-store"></i></a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" style="background:none; border:none; color:var(--white); font-size:1.5rem; cursor:pointer;"><i class="fa-solid fa-bars"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Content Section -->
+    <div class="page-container" id="pageContainer">
+        <h1 class="page-title" id="pageTitle"><i class="fa-solid fa-spinner fa-spin"></i> Loading...</h1>
+        <div class="page-content" id="pageBody">
+            <p>Please wait while we load the content.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo" style="margin-bottom: 1rem;"><i class="fa-solid fa-bolt" style="color: var(--electric-green);"></i> Ovarky</div>
+                <p>Delivering reliable, clean, and continuous power solutions for everyone.</p>
+                <div class="social-links" style="display:flex; gap:1rem; margin-top:1rem;">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="page.html?id=about">About Us</a></li>
+                    <li><a href="/#products">Products</a></li>
+                    <li><a href="page.html?id=blog">Blog</a></li>
+                    <li><a href="page.html?id=faq">FAQ</a></li>
+                    <li><a href="page.html?id=contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-payment">
+                <h4>100% Secure Payments</h4>
+                <div class="payment-icons">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-google-pay"></i>
+                    <i class="fa-brands fa-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ovarky Energy Solutions. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('pageNavLinks');
+            
+            if (mobileMenuBtn && navLinks) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    navLinks.classList.toggle('active');
+                });
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const pageId = urlParams.get('id');
+
+            if (!pageId) {
+                document.getElementById('pageTitle').innerText = "Page Not Found";
+                document.getElementById('pageBody').innerHTML = "<p>The page you are looking for does not exist.</p>";
+                return;
+            }
+
+            fetch(`/api/pages/${pageId}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+                        document.title = data.page.title + ' - Ovarky';
+                        document.getElementById('pageTitle').innerText = data.page.title;
+                        document.getElementById('pageBody').innerHTML = data.page.content;
+                    } else {
+                        document.getElementById('pageTitle').innerText = "Error";
+                        document.getElementById('pageBody').innerHTML = `<p>${data.message}</p>`;
+                    }
+                })
+                .catch(err => {
+                    document.getElementById('pageTitle').innerText = "Connection Error";
+                    document.getElementById('pageBody').innerHTML = "<p>Failed to load content from the server.</p>";
+                });
+        });
+    </script>
+</body>
+</html>

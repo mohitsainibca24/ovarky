@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Product battery image 7">
+  <defs>
+    <linearGradient id="bg7" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#374151" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg7)" />
+  <rect x="230" y="210" width="740" height="380" rx="34" fill="#0f172a" stroke="#d1d5db" stroke-width="7" />
+  <polygon points="600,290 520,430 580,430 545,510 680,360 610,360" fill="#facc15" />
+  <text x="600" y="560" text-anchor="middle" font-family="Arial" font-size="40" fill="#f3f4f6" font-weight="700">Ovarky Lithium 07</text>
+</svg>

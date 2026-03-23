@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Product battery image 10">
+  <defs>
+    <linearGradient id="bg10" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#6d28d9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg10)" />
+  <rect x="210" y="205" width="780" height="390" rx="32" fill="#1e1b4b" stroke="#c4b5fd" stroke-width="8" />
+  <rect x="990" y="340" width="50" height="120" rx="8" fill="#e9d5ff" />
+  <text x="600" y="395" text-anchor="middle" font-family="Arial" font-size="62" fill="#ede9fe" font-weight="700">LI-ION X10</text>
+  <text x="600" y="455" text-anchor="middle" font-family="Arial" font-size="30" fill="#ddd6fe">Ovarky Series</text>
+</svg>
